@@ -4,7 +4,7 @@
 
 Pre-alpha application scaffold implemented: React/TypeScript/Vite frontend, FastAPI backend, SQLite schema version 1 and six placeholder dashboard sections.
 
-Current work is baseline stabilization and reproducible setup, not expanding planned integrations.
+Current work is baseline stabilization and reproducible setup, not expanding planned integrations. The maintenance baseline is merged into main.
 
 ---
 
@@ -275,13 +275,13 @@ HomeHub should:
 
 Verify the existing scaffold rather than adding features:
 
-1. Reproduce the frontend dependency install, lint and production build.
-2. Verify backend health, dashboard and database initialization with a disposable database.
-3. Establish automated CI checks and a repeatable dependency baseline.
-4. Review local-only security and backup/migration requirements before storing real household data.
-5. Update architecture decision records to distinguish implemented choices from future proposals.
+- [x] Reproduce the frontend dependency install, lint and production build.
+- [x] Verify backend health, dashboard and database initialization with a disposable database.
+- [x] Establish automated CI checks and pin direct backend dependencies.
+- [ ] Review local-only security and backup/migration requirements before storing real household data.
+- [ ] Update architecture decision records to distinguish implemented choices from future proposals.
 
-The backend smoke check passed in an isolated environment during the December 26, 2026 audit. A clean frontend install could not be completed in that environment. No live external integrations are implemented.
+The [merged maintenance revision](https://github.com/ops-by-amber/home_hub/pull/2) passed [backend and frontend CI](https://github.com/ops-by-amber/home_hub/actions/runs/51956155575) on December 26, 2026. No live external integrations are implemented.
 
 ## Open architectural questions
 
