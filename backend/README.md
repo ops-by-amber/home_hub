@@ -1,41 +1,14 @@
-# HomeHub Backend
+# HomeHub backend
 
-## Purpose
+Local FastAPI API and SQLite database scaffold. The dashboard endpoint currently returns placeholder data; live integrations are planned.
 
-This folder contains the local backend API for HomeHub.
-
-The backend is responsible for:
-
-- Local API endpoints
-- Local database access
-- Plugin coordination
-- External integration adapters
-- Backend business logic
-- Future credential handling boundaries
-
-HomeHub is local-first. The backend should run locally and should not depend on cloud infrastructure for core functionality.
-
----
-
-## Initial Stack
-
-The backend uses:
-
-- Python
-- FastAPI
-- SQLite, planned
-- Uvicorn for local development
-
----
-
-## Development Setup
-
-From the repository root:
+From `backend/`:
 
 ```bash
-cd backend
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+See the [root README](../README.md) for Windows setup. Check `/health`, `/health/database` and `/api/dashboard/today` locally. Keep the backend bound to localhost; do not use real household information in this pre-alpha scaffold.
