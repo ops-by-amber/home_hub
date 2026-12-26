@@ -25,3 +25,8 @@ frontend/dist/
 
 # Local HomeHub data
 backend/data/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
