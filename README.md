@@ -34,7 +34,7 @@ python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-On Windows PowerShell, use `py -m venv .venv` and ` .\.venv\Scripts\python.exe -m pip install -r requirements.txt`, then ` .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload` from the backend folder.
+On Windows PowerShell, use `py -m venv .venv` and `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`, then `.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload` from the backend folder.
 
 **Frontend (separate terminal from the repository root):**
 
@@ -48,7 +48,7 @@ npm run dev -- --host 127.0.0.1
 - Check [API health](http://127.0.0.1:8000/health) and [dashboard data](http://127.0.0.1:8000/api/dashboard/today).
 - Run `npm run lint` and `npm run build` from `frontend/` before submitting frontend changes.
 
-The backend smoke checks passed in an isolated local environment. A clean frontend dependency installation and production build still need independent verification. Keep both servers bound to localhost.
+The backend smoke checks passed in an isolated local environment. The [pre-alpha maintenance branch](https://github.com/ops-by-amber/home_hub/tree/fix/pre-alpha-baseline) also passed [GitHub CI](https://github.com/ops-by-amber/home_hub/actions/runs/51955258065): isolated backend tests, clean frontend dependency installation, lint and production build. The maintenance branch is separate from main pending review. Keep both servers bound to localhost.
 
 ## Design priorities
 
