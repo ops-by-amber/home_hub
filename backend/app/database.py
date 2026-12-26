@@ -170,5 +170,4 @@ def check_database_health() -> dict[str, str]:
         "status": "ok",
         "database": "sqlite",
         "schema_version": row["value"] if row else "unknown",
-        "path": str(DATABASE_PATH),
     }
