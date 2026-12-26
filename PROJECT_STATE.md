@@ -2,9 +2,9 @@
 
 ## Current Milestone
 
-Documentation foundation and architecture planning completed.
+Pre-alpha application scaffold implemented: React/TypeScript/Vite frontend, FastAPI backend, SQLite schema version 1 and six placeholder dashboard sections.
 
-The next milestone is to begin implementation planning and set up the initial application scaffold.
+Current work is baseline stabilization and reproducible setup, not expanding planned integrations.
 
 ---
 
@@ -175,7 +175,7 @@ docs/adr/ADR-003-accessibility-first-design.md
 
 HomeHub will use a local database.
 
-SQLite is the preferred candidate, but the decision remains proposed until the application framework is selected.
+SQLite is implemented in the initial backend scaffold. Schema versioning and backup/recovery still need production-quality design.
 
 Relevant ADR:
 
@@ -273,138 +273,22 @@ HomeHub should:
 
 ## Next Task
 
-Begin implementation planning.
+Verify the existing scaffold rather than adding features:
 
-Recommended next step:
+1. Reproduce the frontend dependency install, lint and production build.
+2. Verify backend health, dashboard and database initialization with a disposable database.
+3. Establish automated CI checks and a repeatable dependency baseline.
+4. Review local-only security and backup/migration requirements before storing real household data.
+5. Update architecture decision records to distinguish implemented choices from future proposals.
 
-```text
-Decide the initial application stack and prototype architecture.
-```
+The backend smoke check passed in an isolated environment during the December 26, 2026 audit. A clean frontend install could not be completed in that environment. No live external integrations are implemented.
 
-The immediate decision is whether HomeHub should begin as:
+## Open architectural questions
 
-```text
-Option A: Local web app
-Frontend: React or similar
-Backend: Python FastAPI or Node/Express
-Database: SQLite
-Runs locally in browser
-```
+- Plugin loading and sandboxing.
+- External integration priorities and credential storage.
+- Authentication and household profiles, if needed.
+- Database migrations, backup/recovery and encryption.
+- Whether a desktop wrapper will be useful after stabilizing the web prototype.
 
-```text
-Option B: Desktop app wrapper
-Frontend: Web UI
-Backend/local services
-Desktop wrapper: Tauri or Electron
-Database: SQLite
-```
-
-```text
-Option C: Python-first desktop app
-Frontend: Native or web-based Python UI
-Backend: Python
-Database: SQLite
-```
-
-A stack decision should be documented before implementation begins.
-
-Likely next ADR:
-
-```text
-docs/adr/ADR-006-initial-application-stack.md
-```
-
----
-
-## Recommended Next Milestone
-
-### Milestone 2: Initial Application Scaffold
-
-Goal:
-
-Create the first runnable HomeHub prototype.
-
-Possible tasks:
-
-1. Choose initial stack.
-2. Create ADR-006 for stack decision.
-3. Create setup instructions.
-4. Initialize frontend/backend project structure.
-5. Add basic local development commands.
-6. Create a basic dashboard shell.
-7. Add placeholder cards:
-   - Today
-   - Calendar
-   - Tasks
-   - Notes
-   - Weather
-   - Transit
-8. Add initial accessibility-friendly layout.
-9. Add first basic local storage proof of concept.
-10. Confirm app runs locally.
-
----
-
-## Open Questions
-
-These are the main unresolved project questions:
-
-- Which frontend framework will be used?
-- Which backend framework will be used?
-- Will the first prototype be a browser-based local web app, native desktop app, or hybrid?
-- Will SQLite be confirmed as the local database?
-- How will plugins be loaded at runtime?
-- How will calendar, weather, transit, and notes integrations be prioritized?
-- What authentication, if any, is needed for a local-first single-user app?
-- How will credentials and API tokens be stored securely on Ubuntu?
-- How much plugin sandboxing is required for version 1?
-- Should HomeHub support encrypted local backups?
-- Should HomeHub support multi-user household profiles later?
-- Should the first implementation focus on dashboard UI before real integrations?
-- Should weather/transit start with mock data before live APIs?
-- Should the app use Tauri, Electron, or no desktop wrapper at first?
-
----
-
-## Last Completed Milestone
-
-Initial documentation foundation.
-
-Completed:
-
-- Core project documentation
-- Documentation index
-- Security documentation
-- Future features document
-- Initial architecture decision records
-
----
-
-## Last Completed Commit
-
-Unknown.
-
-Update this after checking the latest successful commit with:
-
-```bash
-git log --oneline -5
-```
-
----
-
-## Resume Instructions
-
-When resuming this project in a new chat, provide this file first or say:
-
-```text
-We are building HomeHub. Read PROJECT_STATE.md and continue from the Next Task.
-```
-
-The next assistant should not restart planning from scratch.
-
-The next assistant should continue from:
-
-```text
-Milestone 2: Initial Application Scaffold
-```
-Continue frontend cleanup after splitting API types and dashboard components. Confirm build passes, then commit if not already committed.
+Resume from these stability tasks; do not restart stack selection or build a new module until the baseline is reliable.
