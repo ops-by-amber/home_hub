@@ -11,7 +11,6 @@ class DatabaseHealthResponse(BaseModel):
     status: str
     database: str
     schema_version: str
-    path: str
 
     
 class DashboardItem(BaseModel):
