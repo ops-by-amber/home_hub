@@ -1,202 +1,65 @@
 # HomeHub
 
-> A local-first personal productivity dashboard that brings together your calendar, weather, transit, notes, documents, and daily information into one intelligent workspace.
+**A local-first household dashboard — pre-alpha architecture prototype.**
 
----
+HomeHub explores a calmer way to bring daily household information together in one place, while keeping core data on the device. The goal is to reduce context switching and cognitive load, not replace every existing service.
 
-## Project Status
+## Current status
 
-**Current Version:** Pre-Alpha
+| Implemented scaffold | Planned, not yet implemented |
+| --- | --- |
+| React/TypeScript dashboard shell | Live calendar, tasks, notes, weather and transit integrations |
+| FastAPI health and dashboard endpoints | Real household data workflows and plugin runtime |
+| SQLite database initialization, schema version 1 | Credential management, migrations and backup/recovery |
 
-HomeHub is currently under active development.
+The dashboard's six sections currently use placeholder content. This is not a production-ready application; use fictional or disposable data only. Development is focused on establishing a reliable foundation.
 
-The project is focused on building a solid architectural foundation before implementing user-facing functionality.
+## Technology
 
----
+- **Frontend:** React, TypeScript, Vite
+- **Backend:** Python, FastAPI, Uvicorn
+- **Local storage:** SQLite
 
-# Vision
+## Run locally
 
-Modern life requires constantly switching between applications.
+The actual dependency manifests are in `backend/` and `frontend/`. Start both processes in separate terminals. A current Python 3 installation and Node.js 22.12+ (or 24 LTS) with npm are recommended.
 
-Calendar.
+**Backend (macOS/Linux):**
 
-Weather.
-
-Transit.
-
-Email.
-
-Notes.
-
-Documents.
-
-Tasks.
-
-HomeHub brings those services together into a single dashboard that surfaces the right information at the right time.
-
-The goal is not to replace every application.
-
-The goal is to create one place where your day begins.
-
----
-
-# Goals
-
-- Reduce cognitive load.
-- Reduce context switching.
-- Keep user data private.
-- Work offline whenever practical.
-- Be highly customizable.
-- Support accessibility from day one.
-- Grow through a modular plugin system.
-
----
-
-# Planned Features
-
-## Dashboard
-
-- Live clock
-- Daily agenda
-- Weather
-- Transit information
-- Notifications
-
-## Calendar
-
-- Google Calendar integration
-- Appointment notes
-- Recurring events
-- Leave-time reminders
-
-## Productivity
-
-- Tasks
-- Notes
-- Daily planning
-- Document shortcuts
-
-## Integrations
-
-- Gmail
-- Google Drive
-- Google Maps
-- Weather services
-- Transit APIs
-
-## Future Features
-
-- AI assistant
-- Smart home integration
-- Package tracking
-- Finance dashboard
-- Health dashboard
-- Community plugins
-
----
-
-# Documentation
-
-Project documentation is located in `/docs`.
-
-| Document | Description |
-|----------|-------------|
-| Vision | Overall project vision |
-| PRD | Product requirements |
-| Architecture | Technical design |
-| Roadmap | Development roadmap |
-| Plugin Specification | Plugin architecture |
-| Database Schema | Data model |
-| API Integrations | External services |
-| UI Guidelines | User interface standards |
-| Security | Security and privacy |
-| CHANGELOG | Release history |
-
----
-
-# Technology Stack
-
-## Backend
-
-- Python
-- Flask
-- SQLite
-
-## Frontend
-
-- HTML
-- CSS
-- JavaScript
-
-## Development
-
-- Git
-- GitHub
-- VS Code
-
----
-
-# Project Structure
-
-```
-home_hub/
-
-backend/
-frontend/
-plugins/
-assets/
-docs/
-tests/
-scripts/
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
----
+On Windows PowerShell, use `py -m venv .venv` and ` .\.venv\Scripts\python.exe -m pip install -r requirements.txt`, then ` .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload` from the backend folder.
 
-# Development Philosophy
+**Frontend (separate terminal from the repository root):**
 
-HomeHub follows several guiding principles.
+```bash
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1
+```
 
-- Local First
-- Privacy First
-- Accessibility First
-- Plugin First
-- Progressive Enhancement
+- Open [the dashboard](http://127.0.0.1:5173).
+- Check [API health](http://127.0.0.1:8000/health) and [dashboard data](http://127.0.0.1:8000/api/dashboard/today).
+- Run `npm run lint` and `npm run build` from `frontend/` before submitting frontend changes.
 
-More information can be found in `docs/Vision.md`.
+The backend smoke checks passed in an isolated local environment. A clean frontend dependency installation and production build still need independent verification. Keep both servers bound to localhost.
 
----
+## Design priorities
 
-# Roadmap
+Local-first · privacy-first · accessibility · modular architecture · progressive enhancement
 
-Current milestone:
+The [vision](docs/Vision.md) and [architecture](docs/Architecture.md) describe the longer-term direction. See [project state](PROJECT_STATE.md) and [documentation](docs/README.md) for context; design documents may include future plans rather than implemented features.
 
-**Foundation Complete**
+## Feedback
 
-Future milestones include:
+This is an early development project by [Ops by Amber](https://github.com/ops-by-amber). Report reproducible issues via [GitHub Issues](https://github.com/ops-by-amber/home_hub/issues), using fictional data and omitting credentials, household records and private information.
 
-- Dashboard Framework
-- Calendar Integration
-- Transit Intelligence
-- Notification System
-- Plugin Marketplace
-- Version 1.0
+## License
 
----
-
-# Contributing
-
-This project is currently maintained by the project owner.
-
-Contribution guidelines will be published as the project matures.
-
----
-
-# License
-
-This project is licensed under the MIT License.
-
----
-
-# Acknowledgements
-
-HomeHub is designed to become a long-term personal productivity platform focused on reducing cognitive load while respecting user privacy and accessibility.
+[MIT](LICENSE).
