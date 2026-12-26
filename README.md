@@ -48,7 +48,7 @@ npm run dev -- --host 127.0.0.1
 - Check [API health](http://127.0.0.1:8000/health) and [dashboard data](http://127.0.0.1:8000/api/dashboard/today).
 - Run `npm run lint` and `npm run build` from `frontend/` before submitting frontend changes.
 
-The backend smoke checks passed in an isolated local environment. The [pre-alpha maintenance branch](https://github.com/ops-by-amber/home_hub/tree/fix/pre-alpha-baseline) also passed [GitHub CI](https://github.com/ops-by-amber/home_hub/actions/runs/51955258065): isolated backend tests, clean frontend dependency installation, lint and production build. The maintenance branch is separate from main pending review. Keep both servers bound to localhost.
+The pre-alpha maintenance update was [merged into main](https://github.com/ops-by-amber/home_hub/pull/2) and passed [GitHub CI on the merged revision](https://github.com/ops-by-amber/home_hub/actions/runs/51956155575): isolated backend tests, clean frontend dependency installation, lint and production build. This is a verified development baseline, not a production-ready release. Keep both servers bound to localhost.
 
 ## Design priorities
 
